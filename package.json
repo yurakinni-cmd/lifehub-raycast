@@ -1,0 +1,79 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "lifehub",
+  "title": "LifeHub",
+  "description": "Быстрый захват, задачи и поиск для прежней веб-версии LifeHub на Directus",
+  "icon": "command-icon.png",
+  "author": "yurakinni",
+  "categories": ["Productivity"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "quick-capture",
+      "title": "Быстрый захват",
+      "description": "Кинуть мысль или задачу в Инбокс LifeHub",
+      "mode": "view"
+    },
+    {
+      "name": "add-task",
+      "title": "Добавить задачу",
+      "description": "Создать задачу в LifeHub",
+      "mode": "view"
+    },
+    {
+      "name": "tasks",
+      "title": "Мои задачи",
+      "description": "Открытые задачи, отметить сделанной",
+      "mode": "view"
+    },
+    {
+      "name": "search",
+      "title": "Поиск в LifeHub",
+      "description": "Искать по задачам и заметкам",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "directusUrl",
+      "title": "Directus URL",
+      "description": "HTTPS-адрес вашего Directus с коллекциями прежней веб-версии LifeHub",
+      "type": "textfield",
+      "required": true,
+      "placeholder": "https://directus.example.invalid"
+    },
+    {
+      "name": "token",
+      "title": "Токен Directus",
+      "description": "Личный статический токен пользователя с ограниченными правами",
+      "type": "password",
+      "required": true,
+      "placeholder": "Directus static token"
+    },
+    {
+      "name": "appUrl",
+      "title": "Адрес приложения",
+      "description": "HTTPS-адрес вашей веб-версии LifeHub для кнопки «Открыть в LifeHub»",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "https://app.example.invalid"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.70.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.6",
+    "@types/node": "^20.8.0",
+    "@types/react": "19.0.10",
+    "eslint": "^8.51.0",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix"
+  }
+}
